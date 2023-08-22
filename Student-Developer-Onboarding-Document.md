@@ -1,0 +1,36 @@
+Welcome to Dev Youngstown! We are excited to have you!
+
+# Your set up
+
+## Hardware
+
+Dev Youngstown is Bring Your Own Device (BYOD). We suggest using a Mac, but if you must use Window [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) will make your life easier.
+
+## Software
+
+We suggest using [Visual Studio Code](https://code.visualstudio.com/) as it's free, open source, has great Python, JavaScript, and TypeScript support. There are also a ton of customization options if you are into that.
+
+# Using GitHub
+
+We use GitHub for a lot of things, including Version Control.
+
+## Git Client
+
+I'm a huge fan of [GitHub Desktop](https://desktop.github.com/), but you can use the command line or the VSCode GitHub integration.
+
+Keep in mind that if you use the command line you will need to [set up your SSH keys with GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh) if you have not yet.
+
+## Workflow
+
+We use [GitFlow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow_)
+
+What this means for you is:
+- Every time you make a change, make a new, unique branch off of `main` to do your work in.
+- Make a Pull Request (PR) to request. Be sure to include which issues your PR addresses (if any) and steps for testing your changes.
+- Once someone has reviewed your PR, use the Squash and Merge option to merge your PR into `main`.
+
+### Best Practices
+
+- NEVER EVER EVER commit changes directly to the `main` - most of our repositories are set up
+- Branches should be kept as small as possible to make them easier to review
+
