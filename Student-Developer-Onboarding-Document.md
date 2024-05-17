@@ -11,6 +11,31 @@ Welcome to Dev Youngstown! We are excited to have you!
 - [ ] Invited to NorthFlank (hosting)
 - [ ] Invited to Figma (design)
 
+# Required reading
+
+To get you up to speed quickly, it's worth spending a bit of time reading about Dev Youngstown, our process, and our partners
+
+## About Dev Youngstown
+
+- This page (of course)
+- The [Dev Youngstown web site](https://www.youngstown.dev/)
+- [So You Want to Build an MVP | Joe Duncko's Blog)[https://joeduncko.com/blog/so-you-want-to-build-an-mvp]
+
+## Our clients
+
+- [Truk-em](https://www.trukem.com/)
+- [Pave Routes](https://www.paveroutes.com/)
+- [UAVistas](https://uavistasllc.com/) 
+
+## Our Partners
+
+- [YBI Evolve Program home page](https://ybi.org/evolve) (the program that feeds clients to Dev Youngstown)
+- [Code Youngstown web site](https://codeyoungstown.com/) (we maintain this site)
+
+# Time tracking
+
+// TODO
+
 # Your set up
 
 ## Hardware
