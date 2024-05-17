@@ -7,6 +7,7 @@ Welcome to Dev Youngstown! We are excited to have you!
 - [ ] Data Privacy and Security Agreement Template signed
 - [ ] Invited to Quickbooks (direct deposit)
 - [ ] Invited to GitHub (version control)
+- [ ] Invited to GitHub CoPilot (AI Assistant for coding)
 - [ ] Invited to Harvest (time tracking)
 - [ ] Invited to NorthFlank (hosting)
 - [ ] Invited to Expo (React Native tooling)
@@ -33,6 +34,10 @@ To get you up to speed quickly, it's worth spending a bit of time reading about 
 - [YBI Evolve Program's home page](https://ybi.org/evolve) (the program that feeds clients to Dev Youngstown)
 - [Code Youngstown's web site](https://codeyoungstown.com/) (we maintain this site)
 
+# Our Process
+
+// TODO
+
 # Time tracking
 
 We use [Harvest](https://devyoungstown.harvestapp.com/) to track the time we spend working. Some good rules of thumb:
@@ -49,7 +54,25 @@ Dev Youngstown is Bring Your Own Device (BYOD). We suggest using a Mac, but if y
 
 ## Software
 
+### Editor
+
 We suggest using [Visual Studio Code](https://code.visualstudio.com/) as it's free, open source, has great Python, JavaScript, and TypeScript support. There are also a ton of customization options if you are into that.
+
+### Our stack
+
+// TODO
+
+- [React](https://react.dev/) (usually via [Vite](https://vitejs.dev/), sometimes via [Astro](https://astro.build/), sometimes via [NextJS](https://nextjs.org/))
+- [MUI](https://mui.com/)
+- [FastAPI](https://fastapi.tiangolo.com/)
+- [Postgresql](https://www.postgresql.org/)
+- Hosted on [NorthFlank](https://northflank.com/)
+
+### Our template
+
+// TODO
+
+https://github.com/dev-youngstown/project-template
 
 # Using GitHub
 
