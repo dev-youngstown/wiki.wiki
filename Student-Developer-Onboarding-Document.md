@@ -1,10 +1,21 @@
 Welcome to Dev Youngstown! We are excited to have you!
 
+# Onboarding Checklist
+
+- [ ] Non-Disclosure Agreement (NDA) signed
+- [ ] Intellectual Property (IP) Agreement signed
+- [ ] Data Privacy and Security Agreement Template signed
+- [ ] Invited to Quickbooks (direct deposit)
+- [ ] Invited to GitHub (version control)
+- [ ] Invited to Harvest (time tracking)
+- [ ] Invited to NorthFlank (hosting)
+- [ ] Invited to Figma (design)
+
 # Your set up
 
 ## Hardware
 
-Dev Youngstown is Bring Your Own Device (BYOD). We suggest using a Mac, but if you must use Window [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) will make your life easier.
+Dev Youngstown is Bring Your Own Device (BYOD). We suggest using a Mac, but if you must use Windows [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) will make your life easier.
 
 ## Software
 
