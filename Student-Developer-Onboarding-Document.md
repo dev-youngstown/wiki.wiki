@@ -36,7 +36,13 @@ To get you up to speed quickly, it's worth spending a bit of time reading about 
 
 # Our Process
 
-// TODO
+- Gather requirements
+- Wireframe
+- API design
+- DB design
+- Make tasking
+- Execute
+- Iterate
 
 # Time tracking
 
