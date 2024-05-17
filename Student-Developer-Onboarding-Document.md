@@ -66,19 +66,16 @@ We suggest using [Visual Studio Code](https://code.visualstudio.com/) as it's fr
 
 ### Our stack
 
-// TODO
-
 - [React](https://react.dev/) (usually via [Vite](https://vitejs.dev/), sometimes via [Astro](https://astro.build/), sometimes via [NextJS](https://nextjs.org/))
 - [MUI](https://mui.com/)
 - [FastAPI](https://fastapi.tiangolo.com/)
 - [Postgresql](https://www.postgresql.org/)
+- [Expo](https://expo.dev/)
 - Hosted on [NorthFlank](https://northflank.com/)
 
 ### Our template
 
-// TODO
-
-https://github.com/dev-youngstown/project-template
+Our developers maintain a [template repository](https://github.com/dev-youngstown/project-template) for the types of projects we typically work on. As we evolve our best practices, we evolve this repository.
 
 # Using GitHub
 
