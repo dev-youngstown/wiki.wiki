@@ -98,6 +98,6 @@ What this means for you is:
 
 ### Best Practices
 
-- NEVER EVER EVER commit changes directly to the `main` - most of our repositories are set up
+- NEVER EVER EVER commit changes directly to the `main` - most of our repositories are set up to disallow this
 - Branches should be kept as small as possible to make them easier to review
 
