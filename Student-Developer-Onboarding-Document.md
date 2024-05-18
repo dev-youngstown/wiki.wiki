@@ -5,6 +5,7 @@ Welcome to Dev Youngstown! We are excited to have you!
 - [ ] Non-Disclosure Agreement (NDA) signed
 - [ ] Intellectual Property (IP) Agreement signed
 - [ ] Data Privacy and Security Agreement Template signed
+- [ ] Invited to Discord (communications and meetings)
 - [ ] Invited to Quickbooks (direct deposit)
 - [ ] Invited to GitHub (version control)
 - [ ] Invited to GitHub CoPilot (AI Assistant for coding)
