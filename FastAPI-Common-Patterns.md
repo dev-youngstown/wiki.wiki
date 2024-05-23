@@ -113,7 +113,7 @@ The API endpoints follow a pretty common pattern throughout the api.
 Usually the endpoint is decorated with 
 
 ```python
-@router.post("/resource", response_model=schemas.Resource)
+@router.post("", response_model=schemas.Resource)
 ```
 
 followed by a function that handles the logic of the endpoint. 
@@ -135,3 +135,54 @@ def get_resource(
     return resource
 ```
 As you can see, this endpoint makes use of the three dependencies being injected that were previously referenced, `get_db`, `get_resource_or_404`, and `get_current_active_user`.
+
+### Creating a Resource
+```python
+@router.post("", response_model=schemas.Resource)
+def create_resource(
+    *,
+    db: Session = Depends(deps.get_db),
+    resource_in: schemas.ResourceCreate,
+    current_user: models.User = Depends(deps.get_current_active_user),
+) -> Any:
+    """
+    Create a new resource
+    """
+
+    return crud.resource.create(db, obj_in=resource_in)
+```
+
+### Updating a Resource
+```python
+@router.put("/{resource_id}", response_model=schemas.Resource)
+def update_resource(
+    *,
+    db: Session = Depends(deps.get_db),
+    resource_in: schemas.ResourceCreate,
+    resource_to_update: models.Resource = Depends(deps.get_resource_or_404),
+    current_user: models.User = Depends(deps.get_current_active_user),
+) -> Any:
+    """
+    Update a resource
+    """
+
+    return crud.resource.update(db, db_obj=resource_to_update, obj_in=resource_in)
+```
+
+### Deleting a Resource
+```python
+@router.delete("/{resource_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_resource(
+    *,
+    db: Session = Depends(deps.get_db),
+    resource_to_delete: models.Resource = Depends(deps.get_resource_or_404),
+    current_user: models.User = Depends(deps.get_current_active_user),
+):
+    """
+    Delete a resource
+    """
+
+    crud.resource.remove(db, id=resource_to_delete.id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+```
+.**Note**: We only respond with 204 No Content when deleting a resource. 
