@@ -9,6 +9,7 @@ Welcome to Dev Youngstown! We are excited to have you!
 - [ ] Invited to Quickbooks (direct deposit)
 - [ ] Invited to GitHub (version control)
 - [ ] Invited to GitHub CoPilot (AI Assistant for coding)
+- [ ] Invited to Sentry (error reporting)
 - [ ] Invited to Harvest (time tracking)
 - [ ] Invited to NorthFlank (hosting)
 - [ ] Invited to Expo (React Native tooling)
@@ -88,7 +89,7 @@ I'm a huge fan of [GitHub Desktop](https://desktop.github.com/), but you can use
 
 Keep in mind that if you use the command line you will need to [set up your SSH keys with GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh) if you have not yet.
 
-## Workflow
+## Git Workflow
 
 We use [GitFlow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow_)
 
@@ -102,3 +103,12 @@ What this means for you is:
 - NEVER EVER EVER commit changes directly to the `main` - most of our repositories are set up to disallow this
 - Branches should be kept as small as possible to make them easier to review
 
+## Git Repositories
+
+We create a monorepo (a repository in which each folder represents and independent project) for each client. This repository houses all code, issues, and documentation. 
+
+Note that each client typically has full access to their own repository.
+
+## Task tracking
+
+We link all Issues that we plan on working on to [a centralized GitHub Project called Dev Youngstown Planning](https://github.com/orgs/dev-youngstown/projects/2). We treat this Project as a Kanban board, where our students move tasks from left to right as they work towards completion.
