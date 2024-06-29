@@ -210,3 +210,21 @@ from app import crud
 crud.resource.create(db, obj_in)
 ```
 
+If there is a requirement that the base CRUD actions do not satisfy, these can easily be extended by writing functions inside of the CRUD class to satisfy these requirements.
+
+```python
+class CRUDResource(CRUDBase[Resource, ResourceCreate, ResourceUpdate]):
+
+    def create_with_parent(
+        self, db: Session, *, obj_in: ResourceCreate, parent_id: int
+    ) -> Resource:
+        db_obj = Resource(**obj_in.dict(), parent_id=parent_id)
+        db.add(db_obj)
+        db.commit()
+        db.refresh(db_obj)
+        return db_obj
+
+
+resource = CRUDResource(Resource)
+```
+
