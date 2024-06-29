@@ -185,4 +185,28 @@ def delete_resource(
     crud.resource.remove(db, id=resource_to_delete.id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 ```
-.**Note**: We only respond with 204 No Content when deleting a resource. 
+>**Note**: We only respond with 204 No Content when deleting a resource. 
+
+## Defining CRUD (Create, Read, Update, Delete) classes.
+
+Our APIs come standard with a [Base CRUD class](https://github.com/dev-youngstown/project-template/blob/main/project-api/app/crud/v1/base.py) that can be used to easily implement CRUD for any resource. 
+
+Extending the Base CRUD class for any resource can be done by
+
+```python
+class CRUDResource(CRUDBase[Resource, ResourceCreate, ResourceUpdate]):
+   pass
+
+resource = CRUDResource(Resource)
+```
+
+By creating this extended class you now have access to all functions of CRUD base.
+
+Using the CRUD functions is as easy as 
+
+```python
+from app import crud
+
+crud.resource.create(db, obj_in)
+```
+
