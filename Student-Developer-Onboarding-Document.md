@@ -30,6 +30,8 @@ To get you up to speed quickly, it's worth spending a bit of time reading about 
 - [Truk-em](https://www.trukem.com/)
 - [Pave Routes](https://www.paveroutes.com/)
 - [UAVistas](https://uavistasllc.com/) 
+- [ContractScope](https://contractscope.com/)
+- [LittleTusk](https://littletusk.com/)
 
 ## Our Partners
 
