@@ -12,14 +12,16 @@ def get_db() -> Generator:
         yield db
     finally:
         db.close()
+
+DbDep = Annotated[Session, Depends(get_db)]
 ```
 
 Another common pattern you will see is dependencies for resources. This is useful as you only have to write the logic once for retrieving a resource that is either being returned, or mutated. An example of what this looks like is:
 
 ```python
 def get_resource_or_404(
-    id: int, db: Session = Depends(get_db)
-) -> models.Location:
+    id: int, db: DbDep
+) -> models.Resource:
     """
     Get a resource by its id or raise a 404 error if it doesn't exist.
 
@@ -41,13 +43,15 @@ def get_resource_or_404(
             detail=f"Resource with the id {id} not found",
         )
     return resource
+
+ResourceOr404 = Annotated[models.Resource, Depends(get_resource_or_404)]
 ```
 
 One last common dependency in our API is for getting the user trying to access the api:
 
 ```python
 def get_current_active_user(
-    current_user: models.User = Depends(get_current_user),
+    current_user: CurrentUserDep,
 ) -> models.User:
     """
     Get the current active user.
@@ -65,13 +69,15 @@ def get_current_active_user(
     if crud.user.is_disabled(current_user):
         raise HTTPException(status_code=400, detail="User has been disabled")
     return current_user
+
+CurrentActiveUser = Annotated[models.User, Depends(get_current_active_user)]
 ```
 
 This dependency uses another dependency that is injected inside of this called `get_current_user`:
 
 ```python
 def get_current_user(
-    db: Session = Depends(get_db), token: str = Depends(reusable_oauth2)
+    db: DbDep, token: Annotated[str, Depends(reusable_oauth2)]
 ) -> models.User:
     """
     Get the current user from the database using an access token.
@@ -105,6 +111,7 @@ def get_current_user(
             raise HTTPException(status_code=404, detail="User not found")
         return user
 
+CurrentUserDep = Annotated[models.User, Depends(get_current_user)]
 ```
 
 ## API Endpoints 
@@ -124,9 +131,9 @@ followed by a function that handles the logic of the endpoint.
 @router.get("/{id}", response_model=schemas.Resource)
 def get_resource(
     *,
-    db: Session = Depends(deps.get_db),
-    resource: models.Resource = Depends(deps.get_resource_or_404),
-    current_user: models.User = Depends(deps.get_current_active_user),
+    db: DbDep,
+    resource: ResourceOr404,
+    current_user: CurrentActiveUser,
 ) -> Any:
     """
     Retrieve resource by id. (Admin, User)
@@ -134,16 +141,16 @@ def get_resource(
 
     return resource
 ```
-As you can see, this endpoint makes use of the three dependencies being injected that were previously referenced, `get_db`, `get_resource_or_404`, and `get_current_active_user`.
+As you can see, this endpoint makes use of the three annotated dependencies being injected that were previously referenced, `DbDep`, `ResourceOr404`, and `CurrentActiveUser`.
 
 ### Creating a Resource
 ```python
 @router.post("", response_model=schemas.Resource)
 def create_resource(
     *,
-    db: Session = Depends(deps.get_db),
+    db: DbDep,
     resource_in: schemas.ResourceCreate,
-    current_user: models.User = Depends(deps.get_current_active_user),
+    current_user: CurrentActiveUser,
 ) -> Any:
     """
     Create a new resource
@@ -157,10 +164,10 @@ def create_resource(
 @router.put("/{resource_id}", response_model=schemas.Resource)
 def update_resource(
     *,
-    db: Session = Depends(deps.get_db),
+    db: DbDep,
     resource_in: schemas.ResourceCreate,
-    resource_to_update: models.Resource = Depends(deps.get_resource_or_404),
-    current_user: models.User = Depends(deps.get_current_active_user),
+    resource_to_update: ResourceOr404,
+    current_user: CurrentActiveUser,
 ) -> Any:
     """
     Update a resource
@@ -174,16 +181,15 @@ def update_resource(
 @router.delete("/{resource_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_resource(
     *,
-    db: Session = Depends(deps.get_db),
-    resource_to_delete: models.Resource = Depends(deps.get_resource_or_404),
-    current_user: models.User = Depends(deps.get_current_active_user),
+    db: DbDep,
+    resource_to_delete: ResourceOr404,
+    current_user: CurrentActiveUser,
 ):
     """
     Delete a resource
     """
 
     crud.resource.remove(db, id=resource_to_delete.id)
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
 ```
 >**Note**: We only respond with 204 No Content when deleting a resource. 
 
@@ -228,3 +234,21 @@ class CRUDResource(CRUDBase[Resource, ResourceCreate, ResourceUpdate]):
 resource = CRUDResource(Resource)
 ```
 
+It is also worth mentioning that you can implement over the functions that exist in `CRUDBase`
+
+```python
+class CRUDResource(CRUDBase[Resource, ResourceCreate, ResourceUpdate]):
+
+    def create(
+        self, db: Session, *, obj_in: ResourceCreate, parent_id: int
+    ) -> Resource:
+        ...
+    
+resource = CRUDResource(Resource)
+```
+
+In this case, you are still able to call `create` from `CRUDBase` inside any of the implemented CRUDBase classes by doing the following
+
+```python
+super().create(...)
+```
