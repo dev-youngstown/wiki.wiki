@@ -1,5 +1,92 @@
 # FastAPI Common Patterns
 
+## Models
+Models are important because they allow us to structure data in the database.
+
+The main tool we use to develop models is [SqlAlchemy](https://docs.sqlalchemy.org/en/20/orm/).
+
+### Base Model
+```python
+from typing import Any
+from datetime import datetime
+from sqlalchemy.ext.declarative import declared_attr
+from sqlalchemy import func, TIMESTAMP
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    id: Any
+    __name__: str
+
+    created_at: Mapped[datetime] = mapped_column(
+        TIMESTAMP(timezone=True),
+        server_default=func.CURRENT_TIMESTAMP(),
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        TIMESTAMP(timezone=True),
+        server_default=func.CURRENT_TIMESTAMP(),
+        onupdate=func.CURRENT_TIMESTAMP(),
+    )
+
+    # Generate __tablename__ automatically
+    @declared_attr
+    def __tablename__(cls) -> str:
+        return cls.__name__.lower()
+```
+
+This `Base` class is inherited by every single model we create and it contains "base" attributes that every model should contain.
+
+### Developing Models
+
+When developing your models, follow this common pattern using [Declarative Mapping](https://docs.sqlalchemy.org/en/20/orm/mapping_styles.html#orm-declarative-mapping)
+
+```python
+
+class Parent(Base)
+    __tablename__ = "parents"
+
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    
+    foo: Mapped[str]
+
+    child: Mapped["Child"] = relationship(
+        back_populates="parent"
+    )
+
+class Child(Base)
+    __tablename__ = "children"
+
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    
+    foo: Mapped[str]
+    parent_id: Mapped[int] = mapped_column(ForeignKey("parents.id")) # reference the table name (parents)
+
+    parent: Mapped["Parent"] = relationship(
+        back_populates="child" # This is a reference to the `child` attribute in `Parent`
+    )
+
+```
+This example shows how to define a one-to-many relationship. You can see how to define other types of relationships [here](https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html)
+
+## Schemas
+
+Schemas are important for our APIs as they validate, and serialize data going in and out of our APIs. Schemas are also important for our API documentation generation.
+
+We use [Pydantic](https://docs.pydantic.dev/latest/) as the standard to develop all of our schemas.
+
+### Developing Schemas
+Referencing our `Child` and `Parent` models, the common pattern for developing schemas is as follows:
+
+```python
+from pydantic import BaseModel, ConfigDict
+
+class ChildBase(BaseModel):
+    foo: str | None = None
+
+class ChildCreate(ChildBase)
+
+```
+
 ## Handling Dependencies 
 Dependency Injection makes for more elegant code and follows the idea of DRY (Dont Repeat Yourself).
 
