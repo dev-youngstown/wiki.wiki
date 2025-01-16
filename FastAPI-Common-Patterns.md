@@ -41,6 +41,8 @@ This `Base` class is inherited by every single model we create and it contains "
 When developing your models, follow this common pattern using [Declarative Mapping](https://docs.sqlalchemy.org/en/20/orm/mapping_styles.html#orm-declarative-mapping)
 
 ```python
+from app.db.base_class import Base
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 class Parent(Base)
     __tablename__ = "parents"
@@ -77,13 +79,78 @@ We use [Pydantic](https://docs.pydantic.dev/latest/) as the standard to develop 
 ### Developing Schemas
 Referencing our `Child` and `Parent` models, the common pattern for developing schemas is as follows:
 
+#### parent.py
 ```python
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict
+from .child import Child
 
+# Base schema to provide properties necessary for creation and updating
+class ParentBase(BaseModel):
+    foo: str | None = None
+
+
+# Implements base schema making `foo` required
+class ParentCreate(ParentBase):
+    foo: str
+
+
+# Implements base schema but leaves `foo` as optional
+class ParentUpdate(ParentBase):
+    pass
+
+
+# Implements base schema along with attributes included in resource model
+class ParentInDBBase(ParentBase):
+    model_config = ConfigDict(from_attributes=True) # This ensures that the schema picks up attributes from the database model
+
+    id: int
+    child: Child # Use the `Child` schema
+    created_at: datetime
+    updated_at: datetime
+
+
+# Implements the above schema. Serves as the visual schema to be used for serialization of existing Parent models.
+class Parent(ParentInDBBase):
+    pass
+
+```
+
+#### child.py
+```python
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict
+from .parent import Parent
+
+# Base schema to provide properties necessary for creation and updating
 class ChildBase(BaseModel):
     foo: str | None = None
 
-class ChildCreate(ChildBase)
+
+# Implements base schema making `foo` required
+class ChildCreate(ChildBase):
+    foo: str
+
+
+# Implements base schema but leaves `foo` as optional
+class ChildUpdate(ChildBase):
+    pass
+
+
+# Implements base schema along with attributes included in resource model
+class ChildInDBBase(ChildBase):
+    model_config = ConfigDict(from_attributes=True) # This ensures that the schema picks up attributes from the database model
+
+    id: int
+    parent_id: int
+    parent: Parent # Use the `Parent` schema
+    created_at: datetime
+    updated_at: datetime
+
+
+# Implements the above schema. Serves as the visual schema to be used for serialization of existing Child models.
+class Child(ChildInDBBase):
+    pass
 
 ```
 
