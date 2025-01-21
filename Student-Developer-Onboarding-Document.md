@@ -53,7 +53,7 @@ To get you up to speed quickly, it's worth spending a bit of time reading about 
 We use [Harvest](https://devyoungstown.harvestapp.com/) to track the time we spend working. Some good rules of thumb:
 - Track ALL time you spend working - that includes meetings, research, planning, pairing, giving and receiving feedback, and actual implementation
 - Bill the project you are actively working on
-- If the meeting is more general (for example Standup, 1:1), bill the currently active YBI project (currently UAVistas)
+- If the meeting is more general (for example Standup, 1:1), bill the currently active YBI project (currently LittleTusk)
 - Our goal is to pay you to get meaningful experience! When in doubt, round up to the nearest 15 minutes.
 
 # Your set up
