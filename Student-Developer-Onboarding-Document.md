@@ -2,6 +2,7 @@ Welcome to Dev Youngstown! We are excited to have you!
 
 # Onboarding Checklist
 
+- [ ] Job Description signed
 - [ ] Non-Disclosure Agreement (NDA) signed
 - [ ] Intellectual Property (IP) Agreement signed
 - [ ] Data Privacy and Security Agreement Template signed
@@ -38,6 +39,22 @@ To get you up to speed quickly, it's worth spending a bit of time reading about 
 - [YBI Evolve Program's home page](https://ybi.org/evolve) (the program that feeds clients to Dev Youngstown)
 - [Code Youngstown's web site](https://codeyoungstown.com/) (we maintain this site)
 
+# Paying you
+
+All pay through Dev Youngstown happens via Quickbooks. Our system only supports paying US Citizens who are able to submit W-9s and receive payment via 1099s.
+
+By signing the Job Description and continuing onboarding, you verify that you can currently be paid in this way, and will not need sponsorship during your time with Dev Youngstown to continue to be paid in this way.
+
+Note that pay via 1099 means that Dev Youngstown does not take taxes out of your pay - you'll need to pay taxes on your pay when you file. Usually saving ~25% of your pay for this is a good rule of thumb - though it could be more or significantly less (especially for students) depending on your total income and individual situation.
+
+# Time tracking
+
+We use [Harvest](https://devyoungstown.harvestapp.com/) to track the time we spend working. Some good rules of thumb:
+- Track ALL time you spend working - that includes meetings, research, planning, pairing, giving and receiving feedback, and actual implementation
+- Bill the project you are actively working on
+- If the meeting is more general (for example Standup, 1:1), bill the currently active YBI project (currently LittleTusk)
+- Our goal is to pay you to get meaningful experience! When in doubt, round up to the nearest 15 minutes.
+
 # Our Process
 
 - Gather requirements
@@ -47,14 +64,6 @@ To get you up to speed quickly, it's worth spending a bit of time reading about 
 - Make tasking
 - Execute
 - Iterate
-
-# Time tracking
-
-We use [Harvest](https://devyoungstown.harvestapp.com/) to track the time we spend working. Some good rules of thumb:
-- Track ALL time you spend working - that includes meetings, research, planning, pairing, giving and receiving feedback, and actual implementation
-- Bill the project you are actively working on
-- If the meeting is more general (for example Standup, 1:1), bill the currently active YBI project (currently LittleTusk)
-- Our goal is to pay you to get meaningful experience! When in doubt, round up to the nearest 15 minutes.
 
 # Your set up
 
